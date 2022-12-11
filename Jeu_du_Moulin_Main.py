@@ -1,6 +1,6 @@
 #Jeu du Moulin#
 
-#Fonction permettant de détecter une fin de partie#
+#Fonctions#
 def gagnant_plateau3(grille):
     if (grille[0][0]==grille[1][0]) and (grille[0][0]==grille[2][0]) and (grille[0][0]!='-'):
         return True
@@ -21,35 +21,35 @@ def gagnant_plateau3(grille):
 
 def moulinX_plateau6(grille):
     global o_pose,moulinX
-    if (grille[0]==grille[2]) and (grille[4]==grille[2]) and (grille[0]=='X') and moulinX == False:
+    if (grille[0][0]==grille[2][0]) and (grille[4]==grille[2][0]) and (grille[0][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[20]==grille[22]) and (grille[24]==grille[22]) and (grille[20]=='X') and moulinX == False:
+    if (grille[20][0]==grille[22][0]) and (grille[24][0]==grille[22][0]) and (grille[20][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[0]==grille[10]) and (grille[10]==grille[20]) and (grille[0]=='X') and moulinX == False:
+    if (grille[0][0]==grille[10][0]) and (grille[10]==grille[20][0]) and (grille[0][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[4]==grille[14]) and (grille[14]==grille[24]) and (grille[4]=='X') and moulinX == False:
+    if (grille[4][0]==grille[14][0]) and (grille[14]==grille[24][0]) and (grille[4][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[6]==grille[7]) and (grille[7]==grille[8]) and (grille[6]=='X') and moulinX == False:
+    if (grille[6][0]==grille[7][0]) and (grille[7]==grille[8][0]) and (grille[6][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[6]==grille[11]) and (grille[11]==grille[16]) and (grille[6]=='X') and moulinX == False:
+    if (grille[6][0]==grille[11][0]) and (grille[11]==grille[16][0]) and (grille[6][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[8]==grille[13]) and (grille[13]==grille[18]) and (grille[8]=='X') and moulinX == False:
+    if (grille[8][0]==grille[13][0]) and (grille[13]==grille[18][0]) and (grille[8][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
-    if (grille[16]==grille[17]) and (grille[17]==grille[18]) and (grille[16]=='X') and moulinX == False:
+    if (grille[16][0]==grille[17][0]) and (grille[17]==grille[18][0]) and (grille[16][0]=='X') and moulinX == False:
         o_pose -= 1
         moulinX = True
         return True
@@ -57,35 +57,35 @@ def moulinX_plateau6(grille):
 
 def moulinO_plateau6(grille):
     global x_pose,moulinO
-    if (grille[0]==grille[2]) and (grille[4]==grille[2]) and (grille[0]=='X') and moulinO == False:
+    if (grille[0][0]==grille[2][0]) and (grille[4]==grille[2][0]) and (grille[0][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[20]==grille[22]) and (grille[24]==grille[22]) and (grille[20]=='X') and moulinO == False:
+    if (grille[20][0]==grille[22][0]) and (grille[24]==grille[22][0]) and (grille[20][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[0]==grille[10]) and (grille[10]==grille[20]) and (grille[0]=='X') and moulinO == False:
+    if (grille[0][0]==grille[10][0]) and (grille[10]==grille[20][0]) and (grille[0][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[4]==grille[14]) and (grille[14]==grille[24]) and (grille[4]=='X') and moulinO == False:
+    if (grille[4][0]==grille[14][0]) and (grille[14]==grille[24][0]) and (grille[4][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[6]==grille[7]) and (grille[7]==grille[8]) and (grille[6]=='X') and moulinO == False:
+    if (grille[6][0]==grille[7][0]) and (grille[7]==grille[8][0]) and (grille[6][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[6]==grille[11]) and (grille[11]==grille[16]) and (grille[6]=='X') and moulinO == False:
+    if (grille[6][0]==grille[11][0]) and (grille[11]==grille[16][0]) and (grille[6][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[8]==grille[13]) and (grille[13]==grille[18]) and (grille[8]=='X') and moulinO == False:
+    if (grille[8][0]==grille[13][0]) and (grille[13]==grille[18][0]) and (grille[8][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
-    if (grille[16]==grille[17]) and (grille[17]==grille[18]) and (grille[16]=='X') and moulinO == False:
+    if (grille[16][0]==grille[17][0]) and (grille[17]==grille[18][0]) and (grille[16][0]=='X') and moulinO == False:
         x_pose -= 1
         moulinO = True
         return True
@@ -124,6 +124,8 @@ o_pose = 0
 
 #Three Men's Morris#
 if taille == 3:
+    phase = int(input('En deuxième phase, voulez-vous jouer en phase 2 (déplacement des pions vers les cases adjacentes uniquement) ou en phase 3 (saut des pions vers les cases de votre choix) ? '))
+
     grille = {0:["-",(1,3,4)],1:["-",(0,2,4)],          2:["-",(1,4,5)],
               3:["-",(0,4,6)],4:["-",(0,1,2,3,5,6,7,8)],5:["-",(2,4,8)],
               6:["-",(3,4,7)],7:["-",(4,6,8)],          8:["-",(4,5,7)]}
@@ -194,75 +196,145 @@ if taille == 3:
                 print(" |\n   -------------\n",_+1,end='')
             joueur = 'O'
 
+        #Phase 2#
+        if phase == 2:
+            gagnant()
+            if gagne == True:
+                break
 
-        #Phase 3#
-        gagnant()
-        if gagne == True:
-            break
-
-        if gagne == False and t % 2 == 1 and x <= 0 and t > 6:
-            print("Phase 3 du jeu\nC'est au tour du joueur X. Déplacez un pion.")
-            colonne = int(input("N° de colonne "))
-            ligne = int(input("N° de ligne "))
-            while grille[colonne + ligne * taille][0] != "X":
-                print("Choisissez un de vos pions à déplacer !")
+            if gagne == False and t % 2 == 1 and x <= 0 and t > 6:
+                print("Phase 3 du jeu\nC'est au tour du joueur X. Déplacez un pion.")
                 colonne = int(input("N° de colonne "))
                 ligne = int(input("N° de ligne "))
-            print("Vous allez déplacer le pion ("+str(colonne)+","+str(ligne)+") vers")
-            grille[colonne + ligne * taille][0] = '-'
-            c0lonne = int(input("N° de colonne "))
-            l1gne = int(input("N° de ligne "))
-            while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
-                if colonne == c0lonne and ligne == l1gne:
-                    print("Vous devez déplacer votre pion !")
-                else:
-                    print("Choisissez un emplacement libre !")
-                c0lonne = input("N° de colonne ")
-                l1gne = input("N° de ligne ")
-            grille[c0lonne + l1gne * taille][0] = 'X'
-            print("     0   1   2\n   -------------\n 0",end='')
-            for _ in range(taille):
-                for __ in range(taille):
-                    print(" | "+str(grille[__+(_*(taille))][0]),end='')
-                if _ == 2:
-                    print(" |\n   -------------\n",end='')
-                    break
-                print(" |\n   -------------\n",_+1,end='')
-            joueur = 'X'
-
-        gagnant()
-        if gagne == True:
-            break
-
-        if gagne == False and t % 2 == 0 and o <= 0 and t > 6:
-            print("Phase 3 du jeu\nC'est au tour du joueur O. Déplacez un pion.")
-            colonne = int(input("N° de colonne "))
-            ligne = int(input("N° de ligne "))
-            while grille[colonne + ligne * taille][0] != "O":
-                print("Choisissez un de vos pions à déplacer !")
-                colonne = int(input("N° de colonne "))
-                ligne = int(input("N° de ligne "))
-            print("Vous allez déplacer le pion ("+str(colonne)+","+str(ligne)+") vers")
-            grille[colonne + ligne * taille][0] = '-'
-            c0lonne = int(input("N° de colonne "))
-            l1gne = int(input("N° de ligne "))
-            while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
-                if colonne == c0lonne and ligne == l1gne:
-                    print("Vous devez déplacer votre pion !")
-                else:
-                    print("Choisissez un emplacement libre !")
+                while grille[colonne + ligne * taille][0] != "X":
+                    print("Choisissez un de vos pions à déplacer !")
+                    colonne = int(input("N° de colonne "))
+                    ligne = int(input("N° de ligne "))
+                print("Vous allez déplacer le pion en ("+str(colonne)+","+str(ligne)+") vers")
+                grille[colonne + ligne * taille][0] = '-'
                 c0lonne = int(input("N° de colonne "))
                 l1gne = int(input("N° de ligne "))
-            grille[c0lonne + l1gne * taille][0] = 'O'
-            print("     0   1   2\n   -------------\n 0",end='')
-            for _ in range(taille):
-                for __ in range(taille):
-                    print(" | "+str(grille[__+(_*(taille))][0]),end='')
-                if _ == 2:
-                    print(" |\n   -------------\n",end='')
-                    break
-                print(" |\n   -------------\n",_+1,end='')
-            joueur = 'O'
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                    if colonne == c0lonne and ligne == l1gne:
+                        print("Vous devez déplacer votre pion !")
+                    else:
+                        print("Choisissez un emplacement libre !")
+                    c0lonne = input("N° de colonne ")
+                    l1gne = input("N° de ligne ")
+                grille[c0lonne + l1gne * taille][0] = 'X'
+                print("     0   1   2\n   -------------\n 0",end='')
+                for _ in range(taille):
+                    for __ in range(taille):
+                        print(" | "+str(grille[__+(_*(taille))][0]),end='')
+                    if _ == 2:
+                        print(" |\n   -------------\n",end='')
+                        break
+                    print(" |\n   -------------\n",_+1,end='')
+                joueur = 'X'
+
+            gagnant()
+            if gagne == True:
+                break
+
+            if gagne == False and t % 2 == 0 and o <= 0 and t > 6:
+                print("Phase 3 du jeu\nC'est au tour du joueur O. Déplacez un pion.")
+                colonne = int(input("N° de colonne "))
+                ligne = int(input("N° de ligne "))
+                while grille[colonne + ligne * taille][0] != "O":
+                    print("Choisissez un de vos pions à déplacer !")
+                    colonne = int(input("N° de colonne "))
+                    ligne = int(input("N° de ligne "))
+                print("Vous allez déplacer le pion en ("+str(colonne)+","+str(ligne)+") vers")
+                grille[colonne + ligne * taille][0] = '-'
+                c0lonne = int(input("N° de colonne "))
+                l1gne = int(input("N° de ligne "))
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                    if colonne == c0lonne and ligne == l1gne:
+                        print("Vous devez déplacer votre pion !")
+                    else:
+                        print("Choisissez un emplacement libre !")
+                    c0lonne = int(input("N° de colonne "))
+                    l1gne = int(input("N° de ligne "))
+                grille[c0lonne + l1gne * taille][0] = 'O'
+                print("     0   1   2\n   -------------\n 0",end='')
+                for _ in range(taille):
+                    for __ in range(taille):
+                        print(" | "+str(grille[__+(_*(taille))][0]),end='')
+                    if _ == 2:
+                        print(" |\n   -------------\n",end='')
+                        break
+                    print(" |\n   -------------\n",_+1,end='')
+                joueur = 'O'
+
+        #Phase 3#
+        else:
+            gagnant()
+            if gagne == True:
+                break
+
+            if gagne == False and t % 2 == 1 and x <= 0 and t > 6:
+                print("Phase 3 du jeu\nC'est au tour du joueur X. Déplacez un pion.")
+                colonne = int(input("N° de colonne "))
+                ligne = int(input("N° de ligne "))
+                while grille[colonne + ligne * taille][0] != "X":
+                    print("Choisissez un de vos pions à déplacer !")
+                    colonne = int(input("N° de colonne "))
+                    ligne = int(input("N° de ligne "))
+                print("Vous allez déplacer le pion en ("+str(colonne)+","+str(ligne)+") vers")
+                grille[colonne + ligne * taille][0] = '-'
+                c0lonne = int(input("N° de colonne "))
+                l1gne = int(input("N° de ligne "))
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                    if colonne == c0lonne and ligne == l1gne:
+                        print("Vous devez déplacer votre pion !")
+                    else:
+                        print("Choisissez un emplacement libre !")
+                    c0lonne = input("N° de colonne ")
+                    l1gne = input("N° de ligne ")
+                grille[c0lonne + l1gne * taille][0] = 'X'
+                print("     0   1   2\n   -------------\n 0",end='')
+                for _ in range(taille):
+                    for __ in range(taille):
+                        print(" | "+str(grille[__+(_*(taille))][0]),end='')
+                    if _ == 2:
+                        print(" |\n   -------------\n",end='')
+                        break
+                    print(" |\n   -------------\n",_+1,end='')
+                joueur = 'X'
+
+            gagnant()
+            if gagne == True:
+                break
+
+            if gagne == False and t % 2 == 0 and o <= 0 and t > 6:
+                print("Phase 3 du jeu\nC'est au tour du joueur O. Déplacez un pion.")
+                colonne = int(input("N° de colonne "))
+                ligne = int(input("N° de ligne "))
+                while grille[colonne + ligne * taille][0] != "O":
+                    print("Choisissez un de vos pions à déplacer !")
+                    colonne = int(input("N° de colonne "))
+                    ligne = int(input("N° de ligne "))
+                print("Vous allez déplacer le pion en ("+str(colonne)+","+str(ligne)+") vers")
+                grille[colonne + ligne * taille][0] = '-'
+                c0lonne = int(input("N° de colonne "))
+                l1gne = int(input("N° de ligne "))
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                    if colonne == c0lonne and ligne == l1gne:
+                        print("Vous devez déplacer votre pion !")
+                    else:
+                        print("Choisissez un emplacement libre !")
+                    c0lonne = int(input("N° de colonne "))
+                    l1gne = int(input("N° de ligne "))
+                grille[c0lonne + l1gne * taille][0] = 'O'
+                print("     0   1   2\n   -------------\n 0",end='')
+                for _ in range(taille):
+                    for __ in range(taille):
+                        print(" | "+str(grille[__+(_*(taille))][0]),end='')
+                    if _ == 2:
+                        print(" |\n   -------------\n",end='')
+                        break
+                    print(" |\n   -------------\n",_+1,end='')
+                joueur = 'O'
 
     print("Le joueur "+str(joueur)+" remporte la partie")
 
@@ -413,7 +485,7 @@ else:
     print('dégage')
 
 
-#Plateau 3 code simple mais plus long#
+#Plateau 3 - code simple mais plus long#
 """
 def afficher_grille(grille):
     print("     0   1   2")
@@ -435,7 +507,7 @@ def afficher_grille(grille):
     print("   -------------")
 """
 
-#Plateau 6 code simple mais plus long#
+#Plateau 6 - code simple mais plus long#
 """
     print("     0   1   2   3   4\n   ---------------------\n0 ",end='')
     for _ in range(5):
