@@ -92,9 +92,10 @@ def moulinO_plateau6(grille):
     return False
 
 def moulin_defait():
-    if moulinX_plateau6(grille,moulinX) == False:
+    global moulinX,moulinO
+    if moulinX_plateau6(grille) == False:
         moulinX = False
-    if moulinO_plateau6(grille,moulinO) == False:
+    if moulinO_plateau6(grille) == False:
         moulinO = False
 
 def gagnant():
