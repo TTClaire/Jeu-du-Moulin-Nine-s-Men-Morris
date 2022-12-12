@@ -1,19 +1,28 @@
 #Jeu du Moulin#
 
 #Fonctions#
+
 def gagnant_plateau3(grille):
+    """
+    Détection de la formation d'un moulin et donc d'une victoire en plateau de taille 3
+    Prend en argument la grille (qui définit l'état des cases et qui est un dictionnaire de liste de caractère) 
+    et renvoie True si une ligne, colonne ou diagonale est remplie d'un même symbole.
+    """
+    #Lignes#
     if (grille[0][0]==grille[1][0]) and (grille[0][0]==grille[2][0]) and (grille[0][0]!='-'):
         return True
     if (grille[3][0]==grille[4][0]) and (grille[3][0]==grille[5][0]) and (grille[3][0]!='-'):
         return True
     if (grille[6][0]==grille[7][0]) and (grille[6][0]==grille[8][0]) and (grille[6][0]!='-'):
         return True
+    #Colonnes#
     if (grille[0][0]==grille[3][0]) and (grille[0][0]==grille[6][0]) and (grille[0][0]!='-'):
         return True
     if (grille[1][0]==grille[4][0]) and (grille[1][0]==grille[7][0]) and (grille[1][0]!='-'):
         return True
     if (grille[2][0]==grille[5][0]) and (grille[2][0]==grille[8][0]) and (grille[2][0]!='-'):
         return True
+    #Diagonales#
     if (grille[0][0]==grille[4][0]) and (grille[0][0]==grille[8][0]) and (grille[0][0]!='-'):
         return True
     if (grille[2][0]==grille[4][0]) and (grille[2][0]==grille[6][0]) and (grille[2][0]!='-'):
@@ -99,19 +108,24 @@ def moulin_defait():
         moulinO = False
 
 def gagnant():
+    """
+    Permet de déterminer s'il y a un gagnant et de changer la variable global gagne pour que la partie se termine.
+    La fonction ne prend pas d'argument
+    """
     global gagne
-    if taille == 3 and gagnant_plateau3(grille):
+    if taille == 3 and gagnant_plateau3(grille):    #S'il y a formation d'un moulin, la partie se termine et le vainqueur est déterminé par la dernière valeur que prend la variable "joueur"#
         gagne = True
-    if taille == 6 and t > 12 and o_pose == 2:
-        print("Le joueur X remporte la partie !")
+    if (taille == 6 or taille == 9 or taille == 12) and t > 12 and o_pose <= 2:     #La partie ne peut se terminer qu'en phase 2 ou 3 donc tour (t) est supérieur à 12 (le nombre de jetons posés dans la phase 1). Si le joueur adverse O n'a plus que deux pions alors il perd et c'est la fin de la partie. La fonction renvoie le vainqueur.#
         gagne = True
-        quit()
-    if taille == 6 and t > 12 and x_pose == 2:
-        print("Le joueur O remporte la partie !")
+        return 'X'
+    if (taille == 6 or taille == 9 or taille == 12) and t > 12 and x_pose <= 2:     #Si le joueur adverse X n'a plus que deux jetons, la partie se termine et le joueur O gagne. La fonction renvoie le vainqueur.#
         gagne = True
-        quit()
+        return 'O'
 
-def plateau_3(grille):
+def plateau_3(grille): 
+    """
+    Prend en argument la grille (l'état des cases) et affiche le plateau de taille 3.
+    """
     print("     0   1   2\n   -------------\n 0",end='')
     for _ in range(taille):
         for __ in range(taille):
@@ -122,6 +136,9 @@ def plateau_3(grille):
         print(" |\n   -------------\n",_+1,end='')
 
 def plateau_6(grille):
+    """
+    Prend en argument la grille (l'état des cases) et affiche le plateau de taille 6.
+    """
     print("     0   1   2   3   4\n   ---------------------\n 0",end='')
     for _ in range(taille-1):
         for __ in range(taille-1):
@@ -131,6 +148,38 @@ def plateau_6(grille):
             break
         print(" |\n   ---------------------\n",_+1,end='')
 
+def plateau_9et12():
+    """
+    Prend en argument la grille (l'état des cases) et affiche le plateau de taille 9.
+    """
+    print("     0   1   2   3   4   5   6\n   -----------------------------\n 0",end='')
+    for _ in range(7):
+        for __ in range(7):
+            print(" | "+str(grille[__+(_*(7))][0]),end='')
+        if _ == 6:
+            print(" |\n   -----------------------------\n",end='')
+            break
+        print(" |\n   -----------------------------\n",_+1,end='')
+
+def adjacent_p3(grille):
+    """
+    Prend en argument la grille et renvoie True si une case est adjacente au pion sinon False
+    """
+    for _ in grille[colonne + ligne * taille][1]:
+        #print(_)
+        if (c0lonne + l1gne * 3) == _:
+            return True
+    return False
+
+def adjacent_p6(grille):
+    """
+    Prend en argument la grille et renvoie True si une case est adjacente au pion sinon False
+    """
+    for _ in grille[colonne + ligne * taille][1]:
+        #print(_)
+        if (c0lonne + l1gne * 5) == _:
+            return True
+    return False
 
 #Programme principal#
 taille = int(input('Saisissez une taille de plateau (3, 6, 9 ou 12) '))
@@ -214,9 +263,11 @@ if taille == 3:
                 grille[colonne + ligne * taille][0] = '-'
                 c0lonne = int(input("N° de colonne "))
                 l1gne = int(input("N° de ligne "))
-                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne) or not adjacent_p3(grille):
                     if colonne == c0lonne and ligne == l1gne:
                         print("Vous devez déplacer votre pion !")
+                    elif not adjacent_p3(grille):
+                        print('Déplacez votre pion sur une case adjacente !')
                     else:
                         print("Choisissez un emplacement libre !")
                     c0lonne = input("N° de colonne ")
@@ -241,9 +292,11 @@ if taille == 3:
                 grille[colonne + ligne * taille][0] = '-'
                 c0lonne = int(input("N° de colonne "))
                 l1gne = int(input("N° de ligne "))
-                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+                while grille[c0lonne + l1gne * taille][0] != '-' or (colonne == c0lonne and ligne == l1gne) or not adjacent_p3(grille):
                     if colonne == c0lonne and ligne == l1gne:
                         print("Vous devez déplacer votre pion !")
+                    elif not adjacent_p3(grille):
+                        print('Déplacez votre pion sur une case adjacente !')
                     else:
                         print("Choisissez un emplacement libre !")
                     c0lonne = int(input("N° de colonne "))
@@ -382,9 +435,11 @@ elif taille == 6:
             grille[colonne + ligne * 5][0] = '-'
             c0lonne = int(input("N° de colonne "))
             l1gne = int(input("N° de ligne "))
-            while grille[c0lonne + l1gne * 5][0] != '-' or (colonne == c0lonne and ligne == l1gne):
+            while grille[c0lonne + l1gne * 5][0] != '-' or (colonne == c0lonne and ligne == l1gne) or not adjacent_p6(grille):
                 if grille[c0lonne + l1gne * 5][0] == 'X' or grille[c0lonne + l1gne * 5][0] == 'O':
                     print("Cet emplacement n'est pas disponible !")
+                if not adjacent_p6(grille):
+                    print("Déplacez votre pion sur une case adjacente !")
                 if grille[c0lonne + l1gne * 5][0] == ' ':
                     print("Vous ne pouvez pas jouer ici !")
                 if colonne == c0lonne and ligne == l1gne:
@@ -408,9 +463,11 @@ elif taille == 6:
             grille[colonne + ligne * 5][0] = '-'
             c0lonne = int(input("N° de colonne "))
             l1gne = int(input("N° de ligne "))
-            while grille[c0lonne + l1gne * 5][0] != '-' or (colonne == c0lonne and ligne == l1gne):
-                if grille[c0lonne + l1gne * 5][0] == 'O' or grille[c0lonne + l1gne * 5][0] == 'X':
+            while grille[c0lonne + l1gne * 5][0] != '-' or (colonne == c0lonne and ligne == l1gne) or not adjacent_p6(grille):
+                if grille[c0lonne + l1gne * 5][0] == 'X' or grille[c0lonne + l1gne * 5][0] == 'O':
                     print("Cet emplacement n'est pas disponible !")
+                if not adjacent_p6(grille):
+                    print("Déplacez votre pion sur une case adjacente !")
                 if grille[c0lonne + l1gne * 5][0] == ' ':
                     print("Vous ne pouvez pas jouer ici !")
                 if colonne == c0lonne and ligne == l1gne:
@@ -422,11 +479,26 @@ elif taille == 6:
 
 #Classique - Nine's Men Morris#
 elif taille == 9:
-    print('coucou')
+    grille = { 0:["-",(3,21)],    1:[" "],              2:[" "],            3:["-",(0,6,10)],      4:[" "],            5:[" "],               6:["-",(3,27)],
+               7:[" "],           8:["-",(10,22)],      9:[" "],           10:["-",(3,8,12,17)],  11:[" "],           12:["-",(10,26)],      13:[" "],
+              14:[" "],          15:[" "],             16:["-",(17,23)],   17:["-",(10,16,18)],   18:["-",(17,25)],   19:[" "],              20:[" "],
+              21:["-",(0,22,42)],22:["-",(8,21,23,36)],23:["-",(16,22,30)],24:[" "],              25:["-",(18,26,32)],26:["-",(12,25,27,40)],27:["-",(6,26,48)],
+              28:[" "],          29:[" "],             30:["-",(23,31)],   31:["-",(30,32,38)],   32:["-",(25,31)],   33:[" "],              34:[" "],
+              35:[" "],          36:["-",(22,38)],     37:[" "],           38:["-",(31,36,40,45)],39:[" "],           40:["-",(26,38)],      41:[" "],
+              42:["-",(21,45)],  43:[" "],             44:[" "],           45:["-",(38,42,48)],   46:[" "],           47:[" "],              48:["-",(27,45)]}
+    plateau_9et12()
 
 
+#Twelve Men's Morris#
 else:
-    print('dégage')
+    grille = { 0:["-",(3,8,21)],   1:[" "],               2:[" "],            3:["-",(0,6,10)],      4:[" "],            5:[" "],               6:["-",(3,12,27)],
+               7:[" "],            8:["-",(0,10,16,22)],  9:[" "],           10:["-",(3,8,12,17)],  11:[" "],           12:["-",(6,10,18,26)], 13:[" "],
+              14:[" "],           15:[" "],              16:["-",(8,17,23)], 17:["-",(10,16,18)],   18:["-",(12,17,25)],19:[" "],              20:[" "],
+              21:["-",(0,22,42)], 22:["-",(8,21,23,36)], 23:["-",(16,22,30)],24:[" "],              25:["-",(18,26,32)],26:["-",(12,25,27,40)],27:["-",(6,26,48)],
+              28:[" "],           29:[" "],              30:["-",(23,31,36)],31:["-",(30,32,38)],   32:["-",(25,31,40)],33:[" "],              34:[" "],
+              35:[" "],           36:["-",(22,30,38,42)],37:[" "],           38:["-",(31,36,40,45)],39:[" "],           40:["-",(26,32,38,48)],41:[" "],
+              42:["-",(21,36,45)],43:[" "],              44:[" "],           45:["-",(38,42,48)],   46:[" "],           47:[" "],              48:["-",(27,40,45)]}
+    plateau_9et12
 
 
 #Plateau 3 - code simple mais plus long#
