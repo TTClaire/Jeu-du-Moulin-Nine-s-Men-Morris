@@ -183,7 +183,7 @@ def adjacent_p6(grille):
 
 #Programme principal#
 taille = int(input('Saisissez une taille de plateau (3, 6, 9 ou 12) '))
-while taille != 3 and taille != 6 and taille != 9 and taille != 12:
+while taille != 3 and taille != 6 and taille != 9 and taille != 12:     #Si la taille n'est pas comprise dans 3,6,9 ou 12, on redemande la taille#
     taille = int(input('Taille invalide. Veuillez ressaisir '))
 print("Le premier joueur joue avec les croix X et le second avec les ronds O.")
 joueur = 'X'
