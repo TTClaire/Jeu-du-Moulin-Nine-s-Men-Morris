@@ -1,4 +1,5 @@
 #Jeu du Moulin#
+from random import randint
 
 #Fonctions#
 
@@ -124,7 +125,7 @@ def gagnant():
 
 def plateau_3(grille): 
     """
-    Prend en argument la grille (l'état des cases) et affiche le plateau de taille 3.
+    Prend en argument la grille (l'état des cases) et affiche le plateau de taille 3. Une version plus simple à comprendre de ce bout de code se trouve tout en bas
     """
     print("     0   1   2\n   -------------\n 0",end='')
     for _ in range(taille):
@@ -167,7 +168,7 @@ def adjacent_p3(grille):
     """
     for _ in grille[colonne + ligne * taille][1]:
         #print(_)
-        if (c0lonne + l1gne * 3) == _:
+        if (c0lonne + l1gne * taille) == _:
             return True
     return False
 
@@ -175,17 +176,27 @@ def adjacent_p6(grille):
     """
     Prend en argument la grille et renvoie True si une case est adjacente au pion sinon False
     """
-    for _ in grille[colonne + ligne * taille][1]:
+    for _ in grille[colonne + ligne * (taille-1)][1]:
         #print(_)
-        if (c0lonne + l1gne * 5) == _:
+        if (c0lonne + l1gne * (taille-1)) == _:
             return True
     return False
 
+
 #Programme principal#
+
+continuer = input("Un des joueurs doit choisir pile ou face. S'il devine juste, il sera le joueur 1 sinon le 2.")
+if randint(0,1) == 0:
+    print('Face')
+else:
+    print('Pile')
+continuer = input('Continuer')
+print("Le premier joueur joue avec les croix X et le second avec les ronds O.")
+
 taille = int(input('Saisissez une taille de plateau (3, 6, 9 ou 12) '))
 while taille != 3 and taille != 6 and taille != 9 and taille != 12:     #Si la taille n'est pas comprise dans 3,6,9 ou 12, on redemande la taille#
     taille = int(input('Taille invalide. Veuillez ressaisir '))
-print("Le premier joueur joue avec les croix X et le second avec les ronds O.")
+
 joueur = 'X'
 x = taille
 x_pose = 0
