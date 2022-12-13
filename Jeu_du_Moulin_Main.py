@@ -30,83 +30,68 @@ def gagnant_plateau3(grille):
         return True
 
 def moulinX_plateau6(grille):
-    global o_pose,moulinX
-    if (grille[0][0]==grille[2][0]) and (grille[4]==grille[2][0]) and (grille[0][0]=='X') and moulinX == False:
-        o_pose -= 1
+    global moulinX
+    if (grille[0][0]==grille[2][0]) and (grille[4][0]==grille[2][0]) and (grille[0][0]=='X') and moulinX == False:
         moulinX = True
         return True
     if (grille[20][0]==grille[22][0]) and (grille[24][0]==grille[22][0]) and (grille[20][0]=='X') and moulinX == False:
-        o_pose -= 1
         moulinX = True
         return True
-    if (grille[0][0]==grille[10][0]) and (grille[10]==grille[20][0]) and (grille[0][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[0][0]==grille[10][0]) and (grille[10][0]==grille[20][0]) and (grille[0][0]=='X') and moulinX == False:
         moulinX = True
         return True
-    if (grille[4][0]==grille[14][0]) and (grille[14]==grille[24][0]) and (grille[4][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[4][0]==grille[14][0]) and (grille[14][0]==grille[24][0]) and (grille[4][0]=='X') and moulinX == False:
         moulinX = True
         return True
-    if (grille[6][0]==grille[7][0]) and (grille[7]==grille[8][0]) and (grille[6][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[6][0]==grille[7][0]) and (grille[7][0]==grille[8][0]) and (grille[6][0]=='X') and moulinX == False:
         moulinX = True
         return True
-    if (grille[6][0]==grille[11][0]) and (grille[11]==grille[16][0]) and (grille[6][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[6][0]==grille[11][0]) and (grille[11][0]==grille[16][0]) and (grille[6][0]=='X') and moulinX == False:
         moulinX = True
         return True
-    if (grille[8][0]==grille[13][0]) and (grille[13]==grille[18][0]) and (grille[8][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[8][0]==grille[13][0]) and (grille[13][0]==grille[18][0]) and (grille[8][0]=='X') and moulinX == False:
         moulinX = True
         return True
-    if (grille[16][0]==grille[17][0]) and (grille[17]==grille[18][0]) and (grille[16][0]=='X') and moulinX == False:
-        o_pose -= 1
+    if (grille[16][0]==grille[17][0]) and (grille[17][0]==grille[18][0]) and (grille[16][0]=='X') and moulinX == False:
         moulinX = True
         return True
     return False
 
 def moulinO_plateau6(grille):
-    global x_pose,moulinO
-    if (grille[0][0]==grille[2][0]) and (grille[4]==grille[2][0]) and (grille[0][0]=='X') and moulinO == False:
-        x_pose -= 1
+    global moulinO
+    if (grille[0][0]==grille[2][0]) and (grille[4][0]==grille[2][0]) and (grille[0][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[20][0]==grille[22][0]) and (grille[24]==grille[22][0]) and (grille[20][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[20][0]==grille[22][0]) and (grille[24][0]==grille[22][0]) and (grille[20][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[0][0]==grille[10][0]) and (grille[10]==grille[20][0]) and (grille[0][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[0][0]==grille[10][0]) and (grille[10][0]==grille[20][0]) and (grille[0][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[4][0]==grille[14][0]) and (grille[14]==grille[24][0]) and (grille[4][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[4][0]==grille[14][0]) and (grille[14][0]==grille[24][0]) and (grille[4][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[6][0]==grille[7][0]) and (grille[7]==grille[8][0]) and (grille[6][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[6][0]==grille[7][0]) and (grille[7][0]==grille[8][0]) and (grille[6][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[6][0]==grille[11][0]) and (grille[11]==grille[16][0]) and (grille[6][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[6][0]==grille[11][0]) and (grille[11][0]==grille[16][0]) and (grille[6][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[8][0]==grille[13][0]) and (grille[13]==grille[18][0]) and (grille[8][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[8][0]==grille[13][0]) and (grille[13][0]==grille[18][0]) and (grille[8][0]=='X') and moulinO == False:
         moulinO = True
         return True
-    if (grille[16][0]==grille[17][0]) and (grille[17]==grille[18][0]) and (grille[16][0]=='X') and moulinO == False:
-        x_pose -= 1
+    if (grille[16][0]==grille[17][0]) and (grille[17][0]==grille[18][0]) and (grille[16][0]=='X') and moulinO == False:
         moulinO = True
         return True
     return False
 
 def moulin_defait():
-    global moulinX,moulinO
+    global moulinO,moulinX
     if moulinX_plateau6(grille) == False:
         moulinX = False
     if moulinO_plateau6(grille) == False:
         moulinO = False
+
 
 def gagnant():
     """
@@ -408,6 +393,19 @@ elif taille == 6:
             grille[colonne + ligne * 5][0] = 'X'
             x -= 1
             x_pose += 1
+
+            if moulinX_plateau6(grille):
+                o_pose -= 1
+                plateau_6(grille)
+                print("Éjectez un pion adverse !")
+                colonne = int(input("N° de colonne "))
+                ligne = int(input("N° de ligne "))
+                while grille[colonne + ligne * 5][0] != 'O':
+                    print("Éjectez un pion adverse !")
+                    colonne = int(input("N° de colonne "))
+                    ligne = int(input("N° de ligne "))
+                grille[colonne + ligne * 5][0] = '-'
+            
             joueur = 'O'
 
         gagnant()
