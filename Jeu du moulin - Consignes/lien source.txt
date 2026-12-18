@@ -1,0 +1,7 @@
+Consignes du projet de L1 : Jeu du Moulin
+https://igm.univ-mlv.fr/~ameyer/pr1/
+
+
+Documentation du module fltk 
+(Le module fltk est une bibliothèque graphique simplifiée utilisant le module de conception d’interfaces graphiques tkinter fourni avec Python.)
+https://antoinemeyer.frama.io/fltk/

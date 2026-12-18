@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang=""><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="L1 Mathématiques et Informatique">
+  <title>Jeu du moulin</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Jeu du moulin</h1>
+<p class="subtitle">Projet informatique 1</p>
+<p class="author">L1 Mathématiques et Informatique</p>
+<p class="date">Année 2022-2023 — Semestre 1</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#règles-du-jeu" id="toc-règles-du-jeu">Règles du jeu</a>
+<ul>
+<li><a href="#principe-général" id="toc-principe-général">Principe
+général</a></li>
+<li><a href="#phases-de-jeu" id="toc-phases-de-jeu">Phases de
+jeu</a></li>
+<li><a href="#fin-de-partie" id="toc-fin-de-partie">Fin de
+partie</a></li>
+<li><a href="#variantes-du-jeu" id="toc-variantes-du-jeu">Variantes du
+jeu</a></li>
+</ul></li>
+<li><a href="#travail-demandé-partie-obligatoire" id="toc-travail-demandé-partie-obligatoire">Travail demandé (partie
+obligatoire)</a>
+<ul>
+<li><a href="#tâche-1-structures-de-données-et-fonctions-de-base" id="toc-tâche-1-structures-de-données-et-fonctions-de-base">Tâche 1 :
+Structures de données et fonctions de base</a></li>
+<li><a href="#tâche-2-interface-et-jouabilité" id="toc-tâche-2-interface-et-jouabilité">Tâche 2 : Interface et
+jouabilité</a></li>
+<li><a href="#tâche-3-paramétrage-du-jeu" id="toc-tâche-3-paramétrage-du-jeu">Tâche 3 : Paramétrage du
+jeu</a></li>
+</ul></li>
+<li><a href="#améliorations-optionnelles" id="toc-améliorations-optionnelles">Améliorations (optionnelles)</a>
+<ul>
+<li><a href="#améliorations-de-lergonomie" id="toc-améliorations-de-lergonomie">Améliorations de
+l’ergonomie</a></li>
+<li><a href="#codage-et-sauvegarde-des-parties" id="toc-codage-et-sauvegarde-des-parties">Codage et sauvegarde des
+parties</a></li>
+<li><a href="#jeu-contre-lordinateur" id="toc-jeu-contre-lordinateur">Jeu contre l’ordinateur</a></li>
+</ul></li>
+</ul>
+</nav>
+<h2 id="règles-du-jeu">Règles du jeu</h2>
+<p>L’objectif de ce projet est d’implémenter un jeu de stratégie à deux
+joueurs appelé « jeu du moulin » ou « jeu de mérelles »<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, ou
+« <em>nine men morris</em> » en anglais<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Il
+s’agit d’un jeu très ancien, dont on retrouve des traces vieilles de
+plusieurs millénaires, mais dont des variantes sont encore jouées de nos
+jours dans plusieurs pays.</p>
+<figure>
+<img src="Jeu%20du%20moulin_files/9_board_phase_2_Ojgr.png" alt="Une partie en cours">
+<figcaption aria-hidden="true">Une partie en cours</figcaption>
+</figure>
+<h3 id="principe-général">Principe général</h3>
+<p>Ce jeu se dispute sur un plateau où figurent des lignes droites et
+des intersections. Les actions des joueurs consistent à placer ou à
+déplacer leurs pions (blancs pour un joueur, noirs pour l’autre) aux
+intersections du plateau, en essayant de former des alignements de trois
+pions juxtaposés (ou « moulins »). À chaque fois qu’un joueur parvient à
+former un alignement de trois de ses pions, il capture un pion de son
+adversaire. Le premier joueur qui ne peut plus jouer ou à qui il ne
+reste que deux pions ou moins a perdu.</p>
+<p>La variante la plus courante se joue sur le plateau suivant et chaque
+joueur dispose initialement de 9 pions.</p>
+<figure>
+<img src="Jeu%20du%20moulin_files/9_board_Ojgr.png" alt="Plateau vierge (variante à 9 jetons)">
+<figcaption aria-hidden="true">Plateau vierge (variante à 9
+jetons)</figcaption>
+</figure>
+<p>Une vidéo présentant les règles pour de jeunes enfants est visible
+sur un site de vidéos bien connu<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
+<h3 id="phases-de-jeu">Phases de jeu</h3>
+<p>Les parties se décomposent en trois phases :</p>
+<ul>
+<li><strong>Phase 1 : pose.</strong> Tant que les joueurs n’ont pas
+placé tous leurs pions, chacun place un pion à tour de rôle sur le
+plateau. La phase suivante commence dès que chaque joueur a posé tous
+ses pions.</li>
+<li><strong>Phase 2 : mouvement.</strong> Une fois tous les pions posés,
+chaque joueur à tour de rôle peut déplacer un de ses pions sur une
+intersection adjacente à ce pion.</li>
+<li><strong>Phase 3 : saut.</strong> Quand l’un des deux joueurs ne
+dispose plus que de trois pions, il est désormais autorisé à déplacer
+l’un de ses pions sur n’importe quelle intersection libre, non
+nécessairement adjacente à ce pion.</li>
+</ul>
+<p>À chaque fois qu’un joueur parvient à aligner trois pions adjacents
+sur le plateau de jeu (on dit qu’il forme un « moulin »), il peut
+retirer du plateau l’un des pions de son adversaire. On ne peut pas
+retirer un pion qui fait partie d’un moulin, sauf s’il ne reste plus
+aucun autre pion adverse à retirer.</p>
+<h3 id="fin-de-partie">Fin de partie</h3>
+<p>Un joueur perd la partie dans les deux cas suivants : - s’il ne lui
+reste plus que deux pions ; - s’il est incapable de se déplacer au cours
+des phases 2 ou 3.</p>
+<p>Si une position du jeu (en phases 2 ou 3) est répétée, alors la
+partie est déclarée nulle (l’implémentation de cette règle est
+facultative dans ce projet).</p>
+<h3 id="variantes-du-jeu">Variantes du jeu</h3>
+<p>Il existe plusieurs variantes du jeu, sur des plateaux de formes
+différentes et où chaque joueur dispose d’un nombre différent de pions.
+Dans la version de base du jeu, chaque joueur dispose de 9 pions. Il
+existe également des version à moins de jetons (3, 6…) ou à plus de
+jetons.</p>
+<h4 id="variante-à-trois-jetons">Variante à trois jetons</h4>
+<figure>
+<img src="Jeu%20du%20moulin_files/3_board_Ojgr.png" alt="Plateau vierge (variante à 3 jetons)">
+<figcaption aria-hidden="true">Plateau vierge (variante à 3
+jetons)</figcaption>
+</figure>
+<p>Dans cette variante du jeu, chaque joueur place un jeton sur le
+plateau jusqu’à avoir placé ses trois jetons. Le jeu poursuit ensuite
+soit selon la règle de la phase 2 (déplacement seulement vers une
+position adjacente), soit selon la règle de la phase 3 (saut vers une
+position quelconque). Il conviendra de préciser laquelle de ces deux
+versions des règles est appliquée.</p>
+<h4 id="variante-à-six-jetons">Variante à six jetons</h4>
+<figure>
+<img src="Jeu%20du%20moulin_files/6_board_Ojgr.png" alt="Plateau vierge (variante à 6 jetons)">
+<figcaption aria-hidden="true">Plateau vierge (variante à 6
+jetons)</figcaption>
+</figure>
+<p>Chaque joueur reçoit initialement six jetons. Le jeu n’a pas de phase
+3, les sauts ne sont pas autorisés. On peut également utiliser ce
+plateau pour jouer à une version à 5 jetons, ou à 7 jetons (dans ce
+dernier cas on ajoute alors une croix au milieu du plateau de jeu).</p>
+<h4 id="variante-à-douze-jetons">Variante à douze jetons</h4>
+<figure>
+<img src="Jeu%20du%20moulin_files/12_board_Ojgr.png" alt="Plateau vierge (variante à 12 jetons)">
+<figcaption aria-hidden="true">Plateau vierge (variante à 12
+jetons)</figcaption>
+</figure>
+<p>La variante à 12 jetons ajoute au plateau classique quatre lignes
+diagonales. Comme chaque joueur dispose de 12 jetons, il est possible
+que le plateau soit entièrement rempli dès la fin de la phase 1 ; la
+partie est alors déclarée nulle. Selon Wikipédia, cette variante du jeu
+est populaire en Afrique du Sud, où elle fait l’objet de compétitions et
+est appelée « morabaraba » <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p>
+<h4 id="variante-de-lasker">Variante de Lasker</h4>
+<p>Cette variante inventée par le maître d’échecs Emmanuel Lasker est
+similaire à la variante à neuf jetons, à deux différences près :</p>
+<ul>
+<li>chaque joueur dispose initialement de 10 pions ;</li>
+<li>les jetons peuvent être déplacés dès la phase 1. Cela signifie que
+pendant la phase 1 le joueur dont c’est le tour peut décider de placer
+un nouveau pion <em>ou</em> de déplacer un de ses pions déjà présents
+sur le plateau.</li>
+</ul>
+<h2 id="travail-demandé-partie-obligatoire">Travail demandé (partie
+obligatoire)</h2>
+<p>La partie obligatoire du projet se décompose en trois tâches
+principales :</p>
+<ol type="1">
+<li>Structure de base</li>
+<li>Interface du jeu</li>
+<li>Paramétrage</li>
+</ol>
+<p>Les points attribués à la réalisation de chaque tâche peuvent
+dépendre des choix d’implémentation réalisés, et de la qualité du
+travail (pertinence des solutions trouvées, quantité de travail mise en
+œuvre, niveau de finition, etc.).</p>
+<p>Il est également possible d’envisager d’autres améliorations
+optionnelles, qui seront discutées à la section suivante.</p>
+<h3 id="tâche-1-structures-de-données-et-fonctions-de-base">Tâche 1 :
+Structures de données et fonctions de base</h3>
+<p>Dans cette première tâche, il est demandé de choisir une structure de
+données (définition de variables, choix de types, etc.) afin de
+représenter l’état du jeu à tout moment de la partie. Il faut aussi
+réaliser les principales fonctions qui permettront de manipuler ces
+variables. On suggère de réaliser par exemple, au minimum :</p>
+<ul>
+<li>Une ou plusieurs fonctions pour déterminer si un coup est possible
+dans chaque phase du jeu (selon la variante considérée) ;</li>
+<li>Une fonction pour jouer un coup et modifier l’état du plateau de jeu
+;</li>
+<li>Une ou plusieurs fonctions pour détecter la formation d’un « moulin
+» suite au dernier coup joué ;</li>
+<li>Une fonction pour retirer un pion du plateau suite à la formation
+d’un moulin ;</li>
+<li>Une fonction pour détecter la victoire d’un des joueurs ;</li>
+<li>Toute autre fonction jugée utile au cours du développement du
+projet.</li>
+</ul>
+<p>Il est demandé de ne <strong>pas</strong> réaliser d’actions de
+saisie, d’affichage ou de dessin dans ces fonctions de base. Un soin
+particulier doit être apporté aux <strong>docstrings</strong> et
+<strong>doctests</strong> de ces fonctions, en distinguant bien le type
+des paramètres et leurs valeurs autorisées, les éventuelles causes et
+effets secondaires de la fonction, les erreurs possibles, etc.</p>
+<h3 id="tâche-2-interface-et-jouabilité">Tâche 2 : Interface et
+jouabilité</h3>
+<p>Cette seconde tâche concerne l’interface du programme, c’est-à-dire
+tout ce qui permet à un joueur de l’utiliser. On sera attentif à
+l’<strong>ergonomie</strong> du jeu (il doit être agréable à utiliser),
+à sa <strong>stabilité</strong> (il ne doit pas planter même quand le
+joueur se trompe ou réalise des actions imprévues), à son
+<strong>esthétique</strong> (il doit être joli, ou au moins pas trop
+repoussant…).</p>
+<p>Pour la réalisation de cette tâche, plusieurs options peuvent être
+envisagées. Il est possible d’associer comme on le souhaite ces
+différentes options de réalisation d’interface si cela a du sens (par
+exemple proposer un affichage graphique et une saisie au terminal).</p>
+<h4 id="mode-daffichage-du-jeu">Mode d’affichage du jeu</h4>
+<p>Le programme peut autoriser l’une ou plusieurs des options
+d’affichage suivantes :</p>
+<ul>
+<li><p><strong>Affichage en mode texte.</strong> L’ensemble des
+informations du jeu (messages d’accueil, succession des tours des
+joueurs, état du plateau, règles utilisées, messages d’erreur, invites)
+doit être affiché sur le terminal. On veillera à la clarté des
+informations affichées. L’orthographe et la syntaxe doivent être
+soignées.</p>
+<p><em>Ce choix d’implémentation est considéré comme plus
+facile.</em></p></li>
+<li><p><strong>Affichage graphique.</strong> L’état du jeu est affiché
+dans une fenêtre graphique gérée grâce au module <code>fltk</code>. Il
+est demandé de ne <em>pas</em> utiliser un autre module graphique, même
+pour rendre le jeu plus joli ou plus performant. L’utilisation de
+<code>fltk</code> fait partie des consignes obligatoires du projet.</p>
+<p><em>Ce choix d’implémentation est considéré comme plus
+difficile.</em></p></li>
+</ul>
+<h4 id="mode-de-saisie-des-actions-des-joueurs">Mode de saisie des
+actions des joueurs</h4>
+<p>Le programme peut autoriser l’une ou plusieurs des options de saisie
+suivantes ou un mélange des deux :</p>
+<ul>
+<li><p><strong>Saisie des actions sur le terminal.</strong> Toutes les
+actions des joueurs se font en tapant du texte sur le terminal. Les
+invites doivent être lisibles et faciles à comprendre. Saisir un texte
+imprévu ne doit pas faire planter le programme. L’orthographe et la
+syntaxe doivent être soignées.</p>
+<p><em>Ce choix d’implémentation est considéré comme plus
+facile.</em></p></li>
+<li><p><strong>Saisie des actions à l’aide de la souris ou du
+clavier.</strong> Les joueurs interagissent avec le jeu en cliquant sur
+les objets représentés sur la fenêtre, en pressant des touches du
+clavier ou en combinant ces deux types d’actions. Les événements sont
+gérés avec les fonctions fournies par <code>fltk</code>. Bien entendu,
+cela n’a de sens que si le jeu propose une interface graphique.</p>
+<p><em>Ce choix d’implémentation est considéré comme plus
+difficile.</em></p></li>
+</ul>
+<h3 id="tâche-3-paramétrage-du-jeu">Tâche 3 : Paramétrage du jeu</h3>
+<p>Le programme doit offrir plusieurs réglages possibles. Les aspects
+suivants au minimum doivent être faciles à modifier :</p>
+<ul>
+<li><strong>Type de plateau.</strong> Ce réglage doit permettre de
+sélectionner l’un des plateaux de jeu illustrés dans ce sujet.</li>
+<li><strong>Nombre initial de pions par joueur.</strong> Ce réglage doit
+permettre de sélectionner le nombre de pions initial de l’une des
+variantes exposées précédemment : jeux à 3, 5, 6, 7, 9, 10 ou 12
+jetons.</li>
+<li><strong>Variantes de règles éventuelles.</strong> Présence d’une
+phase 3 ou non, déplacements autorisés en phase 1 ou non (variante de
+Lasker), etc.</li>
+</ul>
+<p>Par ailleurs, s’il est choisi de réaliser une interface graphique, on
+suggère les réglages suivants :</p>
+<ul>
+<li><strong>Hauteur et largeur</strong> de la fenêtre ;</li>
+<li><strong>Aspect des pions de chaque joueur</strong> (disques colorés,
+images…) ;</li>
+<li><strong>Aspect des lignes et intersections du plateau</strong>
+(couleur, épaisseur…).</li>
+</ul>
+<p>Le jeu démarre avec des valeurs par défaut des paramètres choisies
+avec soin. Pour modifier la valeur de chacun de ces paramètres,
+plusieurs options sont envisageables.</p>
+<h4 id="option-1-paramétrage-à-laide-de-constantes">Option 1 :
+paramétrage à l’aide de constantes</h4>
+<p>Chacun des paramètres du jeu est fixé grâce à une variable globale
+déclarée en début de code et jamais modifiée par la suite (on appelle
+cela une <em>constante</em>).</p>
+<p>Changer la valeur d’un paramètre doit être possible en modifiant
+<em>une</em> seule ligne du code (la définition de la constante
+correspondante). La modification doit être prise en compte à l’exécution
+suivante du programme, sans provoquer d’erreur (si la valeur choisie du
+paramètre a un sens).</p>
+<p><em>Ce choix d’implémentation est considéré comme plutôt
+facile.</em></p>
+<h4 id="option-2-menu-de-configuration">Option 2 : menu de
+configuration</h4>
+<p>Chacun des paramètres peut être changé à la volée au cours de
+l’exécution du programme, à l’aide d’un menu textuel (sur le terminal)
+ou graphique. L’ouverture du menu de réglages doit être
+<em>optionnelle</em> et non imposée au joueur.</p>
+<p><em>Ce choix d’implémentation est considéré comme plutôt difficile
+s’il est bien réalisé.</em></p>
+<h4 id="option-3-paramétrage-en-ligne-de-commande">Option 3 :
+paramétrage en ligne de commande</h4>
+<p>Les différents paramètres du programme peuvent être fixés en ligne de
+commande. On devra utiliser la variable <code>sys.argv</code><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> du module prédéfini <code>sys</code>
+pour récupérer les arguments passés sur la ligne de commande. Il est
+également autorisé d’utiliser le module <code>argparse</code><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> afin de faciliter ce processus.</p>
+<p><em>Ce choix d’implémentation est considéré comme plutôt
+difficile.</em></p>
+<h2 id="améliorations-optionnelles">Améliorations (optionnelles)</h2>
+<h3 id="améliorations-de-lergonomie">Améliorations de l’ergonomie</h3>
+<p>Une première piste d’amélioration possible consiste à ajouter des
+éléments d’ergonomie au jeu. On pourra par exemple numéroter chaque
+ligne et chaque colonne du plateau à la manière de la première image de
+ce document, ajouter des menus graphiques, un habillage, pourquoi pas
+une animation des déplacements des pions ou d’autres améliorations
+visuelles.</p>
+<p>D’autres améliorations possibles concernent les fonctionnalités du
+jeu proprement dites. On pourra par exemple ajouter de nouvelles actions
+liées à des touches du clavier : annulation ou rétablissement des coups
+précédents, sauvegarde ou chargement de partie (voir le paragraphe
+suivant), etc.</p>
+<h3 id="codage-et-sauvegarde-des-parties">Codage et sauvegarde des
+parties</h3>
+<p>Comme dans d’autres jeux de stratégie à deux joueurs (notamment les
+dames ou les échecs), il est possible de représenter toute l’information
+concernant une partie sous une forme symbolique, par exemple en
+désignant les positions des pions à l’aide de leurs coordonnées (voir la
+première figure de ce document). Une première tâche concernant cette
+perspective d’amélioration consiste à mettre au point une manière de
+transformer la suite des coups joués et toutes les autres informations
+importantes en une chaîne de caractères, dans un format approprié.</p>
+<p>Une fois ce codage mis au point, il devient possible de sauvegarder
+l’information d’une partie sous la forme d’un fichier texte. On peut
+ainsi sauvegarder la partie en cours avant de quitter le jeu, et si
+nécessaire la reprendre au même point au prochain lancement du
+programme.</p>
+<p>Enfin, une fois ces fonctionnalités mises en place, il est
+envisageable de permettre de sauvegarder l’ensemble des parties jouées,
+d’afficher leur liste, des statistiques sur les joueurs, et pourquoi pas
+de proposer un « replay » de chaque partie coup par coup.</p>
+<h3 id="jeu-contre-lordinateur">Jeu contre l’ordinateur</h3>
+<p>Même si le développement d’une IA complète dépasse largement le cadre
+de ce projet, les étudiant·es qui le souhaitent peuvent essayer de
+concevoir un mode de jeu contre l’ordinateur. Il sera pour cela
+nécessaire de mettre au point, pour chaque phase de jeu, des critères
+qui permettent de décider du prochain coup joué par l’ordinateur.</p>
+<p>Dans sa version la plus simple, il est envisageable que le
+joueur-ordinateur joue de manière purement aléatoire (tout en respectant
+les règles bien entendu). Des règles plus raffinées ou
+<em>heuristiques</em> peuvent permettre de privilégier certains coups
+(par exemple ceux qui permettent de former un moulin, ou qui offrent le
+plus de possibilités de déplacement). Les étudiants les plus motivés
+peuvent effectuer des recherches et pourquoi pas implémenter des
+algorithmes de jeu plus avancés.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://fr.wikipedia.org/wiki/Jeu_du_moulin">Jeu du moulin.</a>
+Page Wikipédia en français.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://en.wikipedia.org/wiki/Nine_men%27s_morris">Nine-men
+morris.</a> Page Wikipédia en anglais, plus complète.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.youtube.com/watch?v=zvbIKOHIkRE">Une vidéo YouTube</a>
+pour expliquer le jeu aux enfants.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://en.wikipedia.org/wiki/Morabaraba">Morabaraba.</a> Page
+Wikipedia en anglais.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://docs.python.org/fr/3/library/sys.html#sys.argv">Module
+<code>sys</code>.</a> Documentation officielle Python.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://docs.python.org/fr/3/library/argparse.html">Module
+<code>argparse</code>.</a> Documentation officielle Python.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+
+</body></html>
